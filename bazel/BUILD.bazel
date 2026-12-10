@@ -27,11 +27,13 @@ exports_files(["test_bundle.bzl"])
 py_library(
     name = "bundle_lib",
     srcs = ["bundle.py"],
+    type_checking = False,
 )
 
 py_binary(
     name = "bundle",
     srcs = ["bundle.py"],
+    type_checking = False,
     visibility = ["//visibility:public"],
     deps = [":bundle_lib"],
 )
