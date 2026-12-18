@@ -17,6 +17,7 @@ extensions:
   - name: "strings"
     version: 2
   - name: "two-var-comprehensions"
+    version: 0
 variables:
   - name: "spec"
     type_name: "map"

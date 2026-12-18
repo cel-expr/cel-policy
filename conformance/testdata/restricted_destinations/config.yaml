@@ -15,7 +15,9 @@
 name: "labels"
 extensions:
   - name: "lists"
+    version: 0
   - name: "sets"
+    version: 0
 stdlib:
   include_macros:
     - "has"
