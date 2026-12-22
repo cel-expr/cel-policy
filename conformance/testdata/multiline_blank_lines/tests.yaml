@@ -1,0 +1,59 @@
+# Copyright 2026 Google LLC
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#    https://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+name: "multiline_blank_lines"
+description: "Tests for YAML block scalars containing blank and whitespace-only lines"
+section:
+  - name: "block_scalars"
+    tests:
+      - name: "literal_leading_internal_trailing_blanks"
+        input:
+          a:
+            value: true
+          b:
+            value: true
+          c:
+            value: false
+        output:
+          value: "p:30"
+      - name: "condition_after_blank_line_enforced"
+        input:
+          a:
+            value: true
+          b:
+            value: false
+          c:
+            value: false
+        output:
+          value: "fallback_nested"
+      - name: "folded_condition_and_nested_output_with_blanks"
+        input:
+          a:
+            value: false
+          b:
+            value: false
+          c:
+            value: true
+        output:
+          value: "p-s"
+      - name: "nested_condition_after_whitespace_line_enforced"
+        input:
+          a:
+            value: true
+          b:
+            value: false
+          c:
+            value: true
+        output:
+          value: "fallback_nested"
